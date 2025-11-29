@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Your Shopping Cart</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="shopping.html">Shopping Cart</a></li>
+            <li><a href="order.html">Orders</a></li>
+            <li id="login-link"><a href="login.html">Login</a></li>
+            <li id="logout-link" style="display:none;"><a href="logout.html">Logout</a></li>
+            <li id="profile-link" style="display:none;"><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+    <main class="shopping-page">
+        <div class="cart-items">
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=100&h=100&fit=crop" alt="Smartphone">
+                <div class="item-details">
+                    <h3>Smartphone XYZ</h3>
+                    <p>$299.99</p>
+                    <div class="quantity-controls">
+                        <button onclick="decreaseQty(this)">-</button>
+                        <span class="qty">1</span>
+                        <button onclick="increaseQty(this)">+</button>
+                    </div>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+                <button class="save-btn" onclick="saveForLater(this)">Save for Later</button>
+            </div>
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100&h=100&fit=crop" alt="Smart Watch">
+                <div class="item-details">
+                    <h3>Smart Watch</h3>
+                    <p>$99.99</p>
+                    <div class="quantity-controls">
+                        <button onclick="decreaseQty(this)">-</button>
+                        <span class="qty">2</span>
+                        <button onclick="increaseQty(this)">+</button>
+                    </div>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+            </div>
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100&h=100&fit=crop" alt="Wireless Headphones">
+                <div class="item-details">
+                    <h3>Wireless Headphones</h3>
+                    <p>$149.99</p>
+                    <div class="quantity-controls">
+                        <button onclick="decreaseQty(this)">-</button>
+                        <span class="qty">1</span>
+                        <button onclick="increaseQty(this)">+</button>
+                    </div>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+                <button class="save-btn" onclick="saveForLater(this)">Save for Later</button>
+            </div>
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100&h=100&fit=crop" alt="Bluetooth Speaker">
+                <div class="item-details">
+                    <h3>Bluetooth Speaker</h3>
+                    <p>$199.99</p>
+                    <div class="quantity-controls">
+                        <button onclick="decreaseQty(this)">-</button>
+                        <span class="qty">3</span>
+                        <button onclick="increaseQty(this)">+</button>
+                    </div>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+                <button class="save-btn" onclick="saveForLater(this)">Save for Later</button>
+            </div>
+            <div class="cart-item">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=100&h=100&fit=crop" alt="Gaming Mouse">
+                <div class="item-details">
+                    <h3>Gaming Mouse</h3>
+                    <p>$79.99</p>
+                    <div class="quantity-controls">
+                        <button onclick="decreaseQty(this)">-</button>
+                        <span class="qty">1</span>
+                        <button onclick="increaseQty(this)">+</button>
+                    </div>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+                <button class="save-btn" onclick="saveForLater(this)">Save for Later</button>
+            </div>
+        </div>
+        <div class="cart-summary">
+            <h3>Cart Summary</h3>
+            <p>Subtotal: <span id="subtotal">$299.99</span></p>
+            <p>Tax: <span id="tax">$29.99</span></p>
+            <p>Total: <span id="total">$329.98</span></p>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </main>
+    <script>
+        function increaseQty(btn) {
+            const qtySpan = btn.previousElementSibling;
+            let qty = parseInt(qtySpan.textContent);
+            qty++;
+            qtySpan.textContent = qty;
+            updateTotal();
+        }
+        function decreaseQty(btn) {
+            const qtySpan = btn.nextElementSibling;
+            let qty = parseInt(qtySpan.textContent);
+            if (qty > 1) {
+                qty--;
+                qtySpan.textContent = qty;
+                updateTotal();
+            }
+        }
+        function removeItem(btn) {
+            btn.closest('.cart-item').remove();
+            updateTotal();
+        }
+        function saveForLater(btn) {
+            const item = btn.closest('.cart-item');
+            const itemName = item.querySelector('h3').textContent;
+            item.remove();
+            updateTotal();
+            alert(`${itemName} has been saved for later.`);
+        }
+        function updateTotal() {
+            const items = document.querySelectorAll('.cart-item');
+            let subtotal = 0;
+            items.forEach(item => {
+                const price = parseFloat(item.querySelector('.item-details p').textContent.replace('$', ''));
+                const qty = parseInt(item.querySelector('.qty').textContent);
+                subtotal += price * qty;
+            });
+            const tax = subtotal * 0.1;
+            const total = subtotal + tax;
+            document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('tax').textContent = '$' + tax.toFixed(2);
+            document.getElementById('total').textContent = '$' + total.toFixed(2);
+        }
+        // Check if user is logged in
+        const loggedInUser = localStorage.getItem('loggedInUser');
+        if (loggedInUser) {
+            document.getElementById('login-link').style.display = 'none';
+            document.getElementById('logout-link').style.display = 'inline';
+            document.getElementById('profile-link').style.display = 'inline';
+        } else {
+            document.getElementById('login-link').style.display = 'inline';
+            document.getElementById('logout-link').style.display = 'none';
+            document.getElementById('profile-link').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

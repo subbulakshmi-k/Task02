@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Your Profile</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="shopping.html">Shopping Cart</a></li>
+            <li><a href="order.html">Orders</a></li>
+            <li id="login-link"><a href="login.html">Login</a></li>
+            <li id="logout-link" style="display:none;"><a href="logout.html">Logout</a></li>
+            <li id="profile-link" style="display:none;"><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+    <main class="profile-page">
+        <section class="profile-details">
+            <h2>Profile Information</h2>
+            <div id="profile-content">
+                <p>Loading profile...</p>
+            </div>
+        </section>
+    </main>
+    <script>
+        // Check if user is logged in
+        const loggedInUser = localStorage.getItem('loggedInUser');
+        if (loggedInUser) {
+            document.getElementById('login-link').style.display = 'none';
+            document.getElementById('logout-link').style.display = 'inline';
+            document.getElementById('profile-link').style.display = 'inline';
+            document.getElementById('profile-content').innerHTML = `
+                <p><strong>Username:</strong> ${loggedInUser}</p>
+                <p><strong>Email:</strong> ${loggedInUser}@example.com</p>
+                <p><strong>Member since:</strong> January 2023</p>
+                <p>Welcome to your profile page, ${loggedInUser}!</p>
+            `;
+        } else {
+            document.getElementById('login-link').style.display = 'inline';
+            document.getElementById('logout-link').style.display = 'none';
+            document.getElementById('profile-link').style.display = 'none';
+            document.getElementById('profile-content').innerHTML = `
+                <p>You are not logged in. Please <a href="login.html">login</a> to view your profile.</p>
+            `;
+        }
+    </script>
+</body>
+</html>

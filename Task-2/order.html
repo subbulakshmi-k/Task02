@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Order History</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="shopping.html">Shopping Cart</a></li>
+            <li><a href="order.html">Orders</a></li>
+            <li id="login-link"><a href="login.html">Login</a></li>
+            <li id="logout-link" style="display:none;"><a href="logout.html">Logout</a></li>
+            <li id="profile-link" style="display:none;"><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+    <main class="order-page">
+        <div class="order-list">
+            <div class="order-item">
+                <h3>Order #12345</h3>
+                <p>Date: 2023-10-01</p>
+                <p>Status: Delivered</p>
+                <p>Total: $329.98</p>
+                <button class="view-details-btn">View Details</button>
+            </div>
+            <div class="order-item">
+                <h3>Order #12346</h3>
+                <p>Date: 2023-09-15</p>
+                <p>Status: Shipped</p>
+                <p>Total: $199.99</p>
+                <button class="view-details-btn">View Details</button>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Check if user is logged in
+        const loggedInUser = localStorage.getItem('loggedInUser');
+        if (loggedInUser) {
+            document.getElementById('login-link').style.display = 'none';
+            document.getElementById('logout-link').style.display = 'inline';
+            document.getElementById('profile-link').style.display = 'inline';
+        } else {
+            document.getElementById('login-link').style.display = 'inline';
+            document.getElementById('logout-link').style.display = 'none';
+            document.getElementById('profile-link').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Product Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Product Details</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="shopping.html">Shopping Cart</a></li>
+            <li><a href="order.html">Orders</a></li>
+            <li id="login-link"><a href="login.html">Login</a></li>
+            <li id="logout-link" style="display:none;"><a href="logout.html">Logout</a></li>
+            <li id="profile-link" style="display:none;"><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+    <main class="product-catalog">
+        <h2>Our Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop" alt="Smartphone XYZ">
+                <h3>Smartphone XYZ</h3>
+                <p class="price">$299.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Smartphone XYZ')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Smartphone XYZ')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop" alt="Smart Watch">
+                <h3>Smart Watch</h3>
+                <p class="price">$99.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Smart Watch')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Smart Watch')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop" alt="Wireless Headphones">
+                <h3>Wireless Headphones</h3>
+                <p class="price">$149.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Wireless Headphones')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Wireless Headphones')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop" alt="Bluetooth Speaker">
+                <h3>Bluetooth Speaker</h3>
+                <p class="price">$199.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Bluetooth Speaker')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Bluetooth Speaker')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=300&fit=crop" alt="Gaming Mouse">
+                <h3>Gaming Mouse</h3>
+                <p class="price">$79.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Gaming Mouse')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Gaming Mouse')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=300&h=300&fit=crop" alt="Laptop">
+                <h3>Laptop Pro</h3>
+                <p class="price">$899.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Laptop Pro')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Laptop Pro')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=300&h=300&fit=crop" alt="Tablet">
+                <h3>Tablet Ultra</h3>
+                <p class="price">$399.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Tablet Ultra')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Tablet Ultra')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1505740106531-4243f3831c78?w=300&h=300&fit=crop" alt="Camera">
+                <h3>Digital Camera</h3>
+                <p class="price">$499.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Digital Camera')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Digital Camera')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=300&fit=crop" alt="Keyboard">
+                <h3>Mechanical Keyboard</h3>
+                <p class="price">$129.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('Mechanical Keyboard')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, 'Mechanical Keyboard')">Like</button>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop" alt="Monitor">
+                <h3>4K Monitor</h3>
+                <p class="price">$349.99</p>
+                <button class="add-to-cart-btn" onclick="addToCart('4K Monitor')">Add to Cart</button>
+                <button class="like-btn" onclick="toggleLike(this, '4K Monitor')">Like</button>
+            </div>
+        </div>
+    </main>
+    <script>
+        function changeImage(src) {
+            document.getElementById('main-image').src = src;
+        }
+        function addToCart() {
+            const quantity = document.getElementById('quantity').value;
+            alert(`Added ${quantity} item(s) to cart!`);
+        }
+    </script>
+</body>
+</html>
